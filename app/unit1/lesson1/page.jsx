@@ -1,100 +1,79 @@
-export default function Unit1Lesson1Page() {
+// app/unit1/lesson1/page.tsx (الجزء الأول - العناوين والفيديو)
+import React from 'react';
+import Link from 'next/link';
+
+export default function LessonOnePage() {
   return (
-    <div className="p-8 bg-slate-50 min-h-screen" dir="rtl">
+    <div className="max-w-5xl mx-auto px-4 py-10 dir-rtl" dir="rtl">
       
-      {/* قسم الترويسة العلوية مدمج مع صورة الكاميرات الاحترافية */}
-      <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden border border-slate-100 mb-10">
-        <div className="flex flex-col md:flex-row items-stretch">
-          
-          {/* الجانب الأيمن: النص والترحيب والبيانات */}
-          <div className="p-8 bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white md:w-1/2 flex flex-col justify-center">
-            <span className="bg-white/20 text-xs px-3 py-1 rounded-md font-semibold tracking-wide w-fit">
-              الوحدة الأولى: مدخل إلى عالم التصوير
-            </span>
-            <h1 className="text-3xl font-black mt-4 mb-3 leading-tight">
-              الدرس الأول: مفهوم التصوير الفوتوغرافي وأهميته
-            </h1>
-            <p className="text-blue-100 text-sm leading-relaxed opacity-90">
-              اكتشاف أساسيات التقاط الضوء، وفهم كيف تحولت الكاميرا من مجرد أداة توثيقية إلى لغة بصرية عالمية للتعبير والإبداع.
-            </p>
-          </div>
-
-         {/* الجانب الأيسر: عرض صورة الكاميرات الاحترافية المحدثة */}
-          <div className="md:w-1/2 min-h-[300px] w-full relative bg-slate-200">
-            <img 
-              src="/images/unit1.jpg" 
-              alt="أنواع الكاميرات المختلفة للتصوير الفوتوغرافي" 
-              className="w-full h-full object-cover"
-            />
-          </div>
-
+      {/* رأس الدرس */}
+      <div className="text-center space-y-4 mb-12">
+        <div className="inline-block px-4 py-1 rounded-full bg-amber-500/10 text-amber-400 text-sm font-bold border border-amber-500/20">
+          الوحدة الأولى: أساسيات التصوير 📸
         </div>
+        <h1 className="text-3xl md:text-5xl font-black text-white">
+          الدرس الأول: مفهوم التصوير الفوتوغرافي وأهميته
+        </h1>
       </div>
 
-      <div className="max-w-5xl mx-auto space-y-8">
+      {/* 🎥 قسم مشغل الفيديو المحلي المتناسق مع اسم ملفك الثنائي */}
+      <div className="bg-slate-900/60 border border-white/10 p-4 md:p-6 rounded-2xl backdrop-blur-md shadow-2xl mb-12">
+        <h2 className="text-xl font-bold text-orange-400 mb-4 flex items-center gap-2">
+          🎥 فيديو الشرح التفاعلي
+        </h2>
         
-        {/* قسم نواتج التعلم المستهدفة */}
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="text-blue-600">🎯</span> نواتج التعلم المستهدفة (المجال المعرفي والمهاري)
-          </h2>
-          <p className="text-slate-500 text-sm mb-4">بنهاية دراسة هذا الدرس المطور، ستكون قادراً على وبكفاءة:</p>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 list-disc list-inside">
-            <li>التعرف على مفهوم التصوير الفوتوغرافي بدقة وعلمية.</li>
-            <li>تتبع التطور التاريخي لآلية التقاط الضوء وصناعة الحساسات الرقمية.</li>
-            <li>التمييز بين أنواع التصوير الفوتوغرافي المختلفة بكفاءة.</li>
-            <li>تحليل الأهمية السوسيولوجية والاقتصادية للتصوير في العصر الرقمي.</li>
-            <li>شرح العلاقة الفيزيائية بين فتحة العدسة وسرعة الغالق وحساسية الضوء.</li>
-            <li>التقاط صورة بسيطة ومبتكرة تراعي المعايير الجمالية وتكوين الصورة.</li>
+        <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/5 shadow-inner bg-black">
+          <video 
+            src="/images/lesson1-video.mp4.mp4" 
+            controls 
+            preload="metadata"
+            className="w-full h-full object-contain"
+          />
+        </div>
+        
+        <p className="text-sm text-slate-400 mt-3 text-center">
+          💡 شاهد فيديو الشرح بتركيز لتتعرف على البداية السحرية لعالم الضوء والظلال.
+        </p>
+      </div>
+      {/* محتوى الدرس المكتوب المعزز للفيديو */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-right">
+        
+        {/* بطاقة المفهوم */}
+        <div className="bg-slate-900/40 border border-white/5 p-6 rounded-2xl backdrop-blur-sm">
+          <h3 className="text-xl font-bold text-white mb-3 border-b border-white/5 pb-2">
+            💡 ما هو التصوير الفوتوغرافي؟
+          </h3>
+          <p className="text-slate-300 leading-relaxed text-sm md:text-base">
+            التصوير الفوتوغرافي هو فن وعلم التقاط الصور بواسطة الضوء. كلمة "فوتوغرافي" مشتقة من اليونانية وتعني <span className="text-amber-400 font-bold">"الرسم بالضوء"</span>، حيث تقوم الكاميرا بحبس الأشعة الضوئية المنعكسة من الأجسام لتسجيلها وتخليد اللحظة.
+          </p>
+        </div>
+
+        {/* بطاقة الأهمية */}
+        <div className="bg-slate-900/40 border border-white/5 p-6 rounded-2xl backdrop-blur-sm">
+          <h3 className="text-xl font-bold text-white mb-3 border-b border-white/5 pb-2">
+            🌟 أهمية التصوير في حياتنا
+          </h3>
+          <ul className="text-slate-300 space-y-2 text-sm md:text-base list-disc list-inside">
+            <li><span className="text-orange-400 font-bold">توثيق التاريخ:</span> حفظ اللحظات والأحداث التاريخية والشخصية.</li>
+            <li><span className="text-orange-400 font-bold">وسيلة تعبيرية:</span> نقل مشاعر وأفكار المصور بدون كلمات.</li>
+            <li><span className="text-orange-400 font-bold">أداة تعليمية وتجارية:</span> أساسي في الإعلانات، الصحافة، ومواقع الويب.</li>
           </ul>
         </div>
 
-        {/* مفهوم وعلم التصوير الفوتوغرافي بالتفصيل */}
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
-          <h3 className="text-xl font-bold text-blue-900 border-b pb-2 border-slate-100">
-            📸 ما هو التصوير الفوتوغرافي؟ (التأصيل العلمي والمفهوم)
-          </h3>
-          <div className="text-slate-600 text-sm leading-relaxed space-y-4">
-            <p>
-              كلمة <strong>"فوتوغرافي"</strong> مشتقة من أصل يوناني تعني <strong>"الرسم بالضوء"</strong>. تاريخياً، يعود الأصل اللغوي للمصطلح إلى دمج كلمتين يونانيتين؛ حيث تعني الأولى الضوء والثانية تعني الرسم أو الكتابة، مما يؤدي إلى حبس اللقطة وتوثيقها لتظل كذكرى مجردة من الزمن للاحتفاظ بها كذكرى سعيدة.
-            </p>
-            <p>
-              وهو أداة تعبيرية فريدة تمكن المصور من نقل المشاعر والأفكار وإيصال رسالة أو قصة للمشاهد دون الحاجة إلى استخدام الكلمات، مما يجعله لغة تواصل مرئية عابرة للقارات.
-            </p>
-          </div>
-
-          {/* محاور أهمية التصوير كروت مميزة */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-2">
-              <div className="text-2xl">🌍</div>
-              <h4 className="font-bold text-slate-900">التوثيق التاريخي</h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                حفظ الأحداث التاريخية، اللحظات العائلية، وتطور المجتمعات عبر الزمن بدقة متناهية لا يمكن للكلمات وصفها.
-              </p>
-            </div>
-
-            <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-2">
-              <div className="text-2xl">💼</div>
-              <h4 className="font-bold text-slate-900">الأهمية التجارية</h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                يعتبر عصب الإعلانات، التسويق الرقمي، والصحافة؛ حيث تساهم الصورة الاحترافية في جذب الانتباه وبناء الهوية البصرية للشركات.
-              </p>
-            </div>
-
-            <div className="p-5 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-2">
-              <div className="text-2xl">🎨</div>
-              <h4 className="font-bold text-slate-900">التعبير الفني</h4>
-              <p className="text-slate-600 text-xs leading-relaxed">
-                منصة لإبراز المهارات والمواهب، وترجمة المشاعر الإنسانية والرؤى الشخصية لصانع العمل في لوحة بصرية مذهلة.
-              </p>
-            </div>
-          </div>
-        </div>
-
       </div>
+
+      {/* أزرار التنقل السفلية */}
+      <div className="mt-12 flex justify-center">
+        <Link 
+          href="/units" 
+          className="bg-white/5 hover:bg-white/10 text-white font-bold px-6 py-2.5 rounded-xl border border-white/10 transition-all"
+        >
+          ⬅️ العودة للوحدات
+        </Link>
+      </div>
+
     </div>
   );
 }
-
 
      

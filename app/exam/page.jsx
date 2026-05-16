@@ -1,3 +1,4 @@
+// الجزء الأول: مصفوفة الأسئلة كاملة (20 سؤال)
 "use client";
 import React, { useState } from 'react';
 
@@ -65,9 +66,69 @@ const questions = [
     q: "الزاوية المنخفضة في التصوير الفوتوغرافي تُظهر الهدف بشكل:",
     options: ["قوي وضخم", "صغير وضعيف", "مائل وغير واضح"],
     correct: 0
+  },
+  {
+    id: 11,
+    q: "ما هو الجزء الداخلي في الكاميرا المسؤول عن تحويل أشعة الضوء إلى نبضات إلكترونية رقمية؟",
+    options: ["شاشة الكاميرا الخارجية", "المستشعر الرقمي (Sensor)", "بطارية الكاميرا"],
+    correct: 1
+  },
+  {
+    id: 12,
+    q: "القاعدة الإبداعية التي تقسم الكادر لـ 9 مستطيلات متساوية ويوضع الهدف عند تقاطع خطوطها هي:",
+    options: ["التأطير الطبيعي", "قاعدة الأثلاث (Rule of Thirds)", "التناظر الهندسي"],
+    correct: 1
+  },
+  {
+    id: 13,
+    q: "أي خطوة تعديل رقمي نستخدمها لجعل ألوان الصورة حقيقية والتخلص من الاصفرار الناتج عن اللمبات؟",
+    options: ["توازن اللون الأبيض (White Balance)", "قص أطراف الصورة (Crop)", "زيادة التشويش"],
+    correct: 0
+  },
+  {
+    id: 14,
+    q: "استخدام الخطوط الطبيعية كـ (طريق أو سور) لتقود عين المشاهد نحو بطل الصورة يسمى بـ:",
+    options: ["الخطوط القيادية (Leading Lines)", "التأطير داخل الكادر", "التماثل البصري"],
+    correct: 0
+  },
+  {
+    id: 15,
+    q: "ما هي زاوية التصوير التي يتم التقاطها من أعلى لأسفل لإعطاء نظرة شمولية واسعة للمكان؟",
+    options: ["زاوية مستوى العين", "زاوية عين النملة", "زاوية عين الطائر (High Angle)"],
+    correct: 2
+  },
+  {
+    id: 16,
+    q: "أي من صيغ الصور التالية تحفظ البيانات كاملة وخام بدون أي ضغط وتمنح حرية تعديل خارقة؟",
+    options: ["صيغة RAW", "صيغة JPEG", "صيغة GIF"],
+    correct: 0
+  },
+  {
+    id: 17,
+    q: "تُفضل صيغة PNG في تصميم مواقع الإنترنت والتطبيقات لأنها تدعم تكنولوجيا:",
+    options: ["الخلفيات الشفافة للشعارات", "المساحات الضخمة جداً", "الأفلام المتحركة ثلاثية الأبعاد"],
+    correct: 0
+  },
+  {
+    id: 18,
+    q: "إمالة الكاميرا عمداً لتصوير لقطات سريعة لخلق شعور بالتوتر أو الحركة السريعة تُسمى بـ:",
+    options: ["الزاوية المائلة (Dutch Angle)", "الزاوية الأفقية المستقيمة", "المنظور الطبيعي"],
+    correct: 0
+  },
+  {
+    id: 19,
+    q: "أي من مكونات الكاميرا الميكانيكية تتحكم في زمن وسرعة دخول الضوء (بالأجزاء من الثانية)؟",
+    options: ["حزام الكاميرا الجلد الكلاسيكي", "ستارة الغالق (Shutter)", "منظور العين البصرية"],
+    correct: 1
+  },
+  {
+    id: 20,
+    q: "صيغة الصور الأكثر انتشاراً عالمياً والتي تتميز بحجم ملف مضغوط وخفيف مناسب للنشر على الويب هي:",
+    options: ["صيغة RAW المعقدة", "صيغة PSD المفتوحة", "صيغة JPEG العالمية"],
+    correct: 2
   }
 ];
-
+// الجزء الثاني: دالة التشغيل الكرتونية والواجهة الرسومية للموقع
 export default function ExamPage() {
   const [answers, setAnswers] = useState({});
   const [score, setScore] = useState(null);
@@ -89,7 +150,7 @@ export default function ExamPage() {
   return (
     <div className="p-8 bg-slate-50 min-h-screen" dir="rtl">
       <div className="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-md border border-slate-200">
-        <h1 className="text-2xl font-bold text-center text-blue-900 mb-8">🎯 الاختبار النهائي الشامل للمنصة</h1>
+        <h1 className="text-2xl font-bold text-center text-blue-900 mb-8">🎯 الاختبار النهائي الشامل للمنصة (20 سؤال)</h1>
         
         <div className="space-y-6">
           {questions.map((item, index) => (
@@ -115,14 +176,20 @@ export default function ExamPage() {
 
         <button
           onClick={handleCalculate}
-          className="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-colors text-center block"
+          disabled={Object.keys(answers).length < questions.length}
+          className="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-colors text-center block disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          عرض النتيجة النهائية
+          {Object.keys(answers).length < questions.length 
+            ? `برجاء الإجابة على جميع الأسئلة (${Object.keys(answers).length} من 20)`
+            : "عرض النتيجة النهائية للاختبار"}
         </button>
 
         {score !== null && (
-          <div className="mt-6 p-4 bg-green-50 border border-green-200 text-green-800 text-center rounded-xl font-bold text-lg animate-bounce">
-            🎉 نتيجتك هي: {score} من {questions.length}
+          <div className="mt-6 p-5 bg-green-50 border border-green-200 text-green-800 text-center rounded-xl font-bold text-lg animate-bounce">
+            🎉 مبروك! نتيجتك النهائية هي: {score} من {questions.length} 
+            <span className="block text-sm text-green-600 font-normal mt-1">
+              {score >= 15 ? "ممتاز جداً! لقد اجتزت منهج تكنولوجيا التصوير بجدارة واستحقاق." : "جيد جداً، يمكنك مراجعة الدروس للحصول على الدرجة النهائية."}
+            </span>
           </div>
         )}
       </div>
